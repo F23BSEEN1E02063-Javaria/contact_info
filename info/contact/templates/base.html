@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Contact Info</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="{% url 'contact_list' %}">Contact Info</a></h1>
+            <nav>
+                <a href="{% url 'contact_list' %}">All Contacts</a> |
+                <a href="{% url 'contact_create' %}">Add Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %} {% endblock %}
+    </main>
+
+    <footer class="container">
+        <p>© {{ now.year }} Contact Info</p>
+    </footer>
+</body>
+</html>

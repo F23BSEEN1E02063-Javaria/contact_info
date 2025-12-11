@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>All Contacts</h2>
+
+{% if contacts %}
+<div class="cards">
+    {% for contact in contacts %}
+    <div class="card">
+        <div class="avatar">
+            {% if contact.avatar %}
+                <img src="{{ contact.avatar.url }}" alt="{{ contact.name }}">
+            {% else %}
+                <div class="no-avatar">No Image</div>
+            {% endif %}
+        </div>
+        <h3>{{ contact.name }}</h3>
+        <p><strong>Email:</strong> {{ contact.email }}</p>
+        {% if contact.location %}<p><strong>Location:</strong> {{ contact.location }}</p>{% endif %}
+        {% if contact.phone %}<p><strong>Phone:</strong> {{ contact.phone }}</p>{% endif %}
+        {% if contact.website %}<p><strong>Website:</strong> <a href="{{ contact.website }}" target="_blank">{{ contact.website }}</a></p>{% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>No contacts yet. <a href="{% url 'contact_create' %}">Add one</a>.</p>
+{% endif %}
+{% endblock %}
